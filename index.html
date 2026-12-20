@@ -444,6 +444,22 @@ a{color:inherit; text-decoration:none}
   .hero-bg{animation:none}
   .band{background-attachment:scroll}
 }
+
+/* Видеоотчёты */
+.report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:940px;margin:0 auto}
+.report-card{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--bg-card)}
+.report-cover{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(ellipse at 50% 25%,#69121e,#290a11 60%,#11090b);border-bottom:1px solid var(--line)}
+.report-cover .cr{color:var(--gold)}
+.report-play{cursor:pointer;border:1px solid var(--gold);border-radius:3px;background:#170b0e;color:var(--gold-2);font:500 14px var(--body);padding:11px 20px}
+.report-play:hover,.report-play:focus-visible{background:var(--wine)}
+.report-body{padding:24px 26px}
+.report-body h3{font:400 25px var(--display);color:var(--gold-2);margin:0 0 8px}
+.report-body p{color:var(--muted);margin:0 0 12px}
+.report-link{color:var(--gold-2);text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.report-player:empty{display:none}
+.report-player{padding:12px;overflow:hidden}
+.report-player iframe{max-width:100%}
+@media(max-width:700px){.report-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -504,6 +520,7 @@ const NASTROIKI = {
     <a href="#dresscode">Дресс-код</a>
     <a href="#safety">Безопасность</a>
     <a href="#tariffs">Титулы</a>
+    <a href="#video-reports">Видеоотчёты</a>
     <a href="#reviews">Отзывы</a>
   </nav>
   <a href="https://t.me/ilyatrop" class="header-cta contact-tg">Заявка в Telegram</a>
@@ -522,6 +539,7 @@ const NASTROIKI = {
     <a href="#dresscode" onclick="closeMenu()">Дресс-код</a>
     <a href="#safety" onclick="closeMenu()">Комфорт и безопасность</a>
     <a href="#tariffs" onclick="closeMenu()">Титулы</a>
+    <a href="#video-reports" onclick="closeMenu()">Видеоотчёты</a>
     <a href="#reviews" onclick="closeMenu()">Отзывы</a>
     <a class="navmenu-cta contact-tg contact-request" href="https://t.me/ilyatrop" onclick="closeMenu()">Оставить заявку в Telegram</a>
     <a class="btn-mini navmenu-channel contact-channel" href="https://t.me/+FLR9qteCOvszY2Ji" onclick="closeMenu()">Наш Telegram-канал</a>
@@ -752,6 +770,29 @@ const NASTROIKI = {
   </div>
 </section>
 
+<!-- РАЗДЕЛ: ВИДЕООТЧЁТЫ -->
+<section class="section" id="video-reports">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="rule"><span class="cr"></span></div>
+      <h2 class="display">Видеоотчёты</h2>
+      <p class="lead">Атмосфера прошедших вечеров Империи Страсти.</p>
+    </div>
+    <div class="report-grid">
+      <article class="report-card reveal">
+        <div class="report-cover"><span class="cr"></span><button class="report-play" type="button" data-post="empire_of_passion_video/5">▶ Смотреть видео</button></div>
+        <div class="report-player"></div>
+        <div class="report-body"><h3>Пиковая дама</h3><p>31 октября 2026. Вечер, когда тайна трёх карт открылась избранным.</p><a class="report-link" href="https://t.me/empire_of_passion_video/5" target="_blank" rel="noopener noreferrer">Открыть в Telegram</a></div>
+      </article>
+      <article class="report-card reveal">
+        <div class="report-cover"><span class="cr"></span><button class="report-play" type="button" data-post="empire_of_passion_video/6">▶ Смотреть видео</button></div>
+        <div class="report-player"></div>
+        <div class="report-body"><h3>Парфюмер</h3><p>27 ноября 2026. Галантные знакомства и особый аромат каждой локации.</p><a class="report-link" href="https://t.me/empire_of_passion_video/6" target="_blank" rel="noopener noreferrer">Открыть в Telegram</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- РАЗДЕЛ: ОТЗЫВЫ -->
 <section class="section" id="reviews">
   <div class="wrap">
@@ -867,6 +908,24 @@ const NASTROIKI = {
 </div>
 
 <script>
+
+/* Telegram загружается только после нажатия на просмотр. */
+document.querySelectorAll('.report-play').forEach(function(button){
+  button.addEventListener('click',function(){
+    const card=button.closest('.report-card');
+    const player=card.querySelector('.report-player');
+    const widget=document.createElement('script');
+    widget.async=true;
+    widget.src='https://telegram.org/js/telegram-widget.js?22';
+    widget.setAttribute('data-telegram-post',button.dataset.post);
+    widget.setAttribute('data-width','100%');
+    widget.setAttribute('data-single','1');
+    widget.onerror=function(){card.querySelector('.report-cover').style.display='flex'; player.replaceChildren();};
+    card.querySelector('.report-cover').style.display='none';
+    player.appendChild(widget);
+  });
+});
+
 /* ---- цели Яндекс.Метрики ---- */
 function ymGoal(id){ try{ if(typeof ym==='function') ym(112367480,'reachGoal',id); }catch(e){} }
 document.addEventListener('DOMContentLoaded', function(){
